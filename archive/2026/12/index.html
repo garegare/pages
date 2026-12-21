@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月の記事 | 試行錯誤の開発ログ</title>
+  <link rel="stylesheet" href="/pages/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="試行錯誤の開発ログ" href="/pages/feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav>
+        <a href="/pages/" class="site-name">試行錯誤の開発ログ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="two-pane">
+        <aside class="sidebar">
+          <section class="sidebar-section sidebar-profile">
+            <img class="profile-avatar" src="/pages/img/avatar.svg" alt="開発者D">
+            <p class="profile-name">開発者D</p>
+            <p class="profile-message">作ったもの、試したこと、考えたことを少しずつ残しています。</p>
+          </section>
+          <section class="sidebar-section sidebar-links">
+            <h3 class="sidebar-title">このブログについて</h3>
+            <p class="sidebar-about-desc">AIと開発まわりのメモ</p>
+            <ul class="sidebar-tag-list">
+              <li><a href="/pages/feed.xml">RSS</a></li>
+              <li><a href="https://github.com/garegare?tab=repositories" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </section>
+          <section class="sidebar-section">
+            <div class="search-section">
+              <input type="search" id="search-input" class="search-input" placeholder="記事を検索..." autocomplete="off">
+              <ul id="search-results" class="search-results" hidden=""></ul>
+            </div>
+            <h3 class="sidebar-title">タグ</h3>
+            <ul class="sidebar-tag-list">
+              
+              <li>
+                <a href="/pages/tags/blog/">blog</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/claude-code/">claude-code</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/github/">github</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/tips/">tips</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/lume/">lume</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/rss/">rss</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/LLM/">LLM</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/設計/">設計</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/アーキテクチャ/">アーキテクチャ</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/normalization/">normalization</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/AI駆動開発/">AI駆動開発</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/コードレビュー/">コードレビュー</a>
+              </li>
+              
+              <li>
+                <a href="/pages/tags/Tsuzlink/">Tsuzlink</a>
+              </li>
+              
+            </ul>
+            <h3 class="sidebar-title sidebar-title--section">アーカイブ</h3>
+            <ul class="sidebar-tag-list">
+              
+              <li>
+                <a href="/pages/archive/2026/12/" class="active">2026年12月 (1)</a>
+              </li>
+              
+              <li>
+                <a href="/pages/archive/2026/03/">2026年03月 (4)</a>
+              </li>
+              
+            </ul>
+          </section>
+        </aside>
+        <div class="main-content">
+          <a href="/pages/" class="back-link">← トップに戻る</a>
+<h2 class="page-title">2026年12月の記事</h2>
+<ul class="post-list">
+  
+    
+    <li class="post-card">
+      <a href="/pages/posts/ai-code-review-claims/">AIの「テスト全件合格」を信じない。実装AIと検証AIを分けて、報告を"主張"として扱うレビュー運用</a>
+      <time datetime="2026-12-21">2026年12月21日</time>
+    </li>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 試行錯誤の開発ログ</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var SEARCH_URL = '/pages/search.json';
+    var BASE_PATH = SEARCH_URL.replace(/\/search\.json$/, ''); // "" locally, "/pages" on GitHub Pages
+    var posts = null;
+    var loading = false;
+
+    var input = document.getElementById('search-input');
+    var results = document.getElementById('search-results');
+    if (!input || !results) return;
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadPosts(cb) {
+      if (posts !== null) { cb(); return; }
+      if (loading) return;
+      loading = true;
+      fetch(SEARCH_URL)
+        .then(function (r) { return r.json(); })
+        .then(function (data) { posts = data; loading = false; cb(); })
+        .catch(function () { posts = []; loading = false; cb(); });
+    }
+
+    function normalize(s) {
+      return String(s).toLowerCase();
+    }
+
+    function doSearch(query) {
+      var q = normalize(query.trim());
+      if (!q) { results.hidden = true; return; }
+      var matched = (posts || []).filter(function (p) {
+        return normalize(p.title).includes(q) ||
+               normalize(p.description).includes(q) ||
+               normalize(p.body || '').includes(q) ||
+               (Array.isArray(p.tags) && p.tags.some(function (t) { return normalize(t).includes(q); }));
+      }).slice(0, 8);
+
+      if (matched.length === 0) {
+        results.innerHTML = '<li class="search-result-empty">記事が見つかりませんでした</li>';
+      } else {
+        results.innerHTML = matched.map(function (p) {
+          var tags = Array.isArray(p.tags) && p.tags.length
+            ? '<span class="search-result-tags">' + p.tags.map(escapeHtml).join(', ') + '</span>'
+            : '';
+          return '<li><a class="search-result-item" href="' + escapeHtml(BASE_PATH + p.url) + '">' +
+            '<span class="search-result-title">' + escapeHtml(p.title) + '</span>' +
+            tags +
+            '</a></li>';
+        }).join('');
+      }
+      results.hidden = false;
+    }
+
+    input.addEventListener('focus', function () {
+      loadPosts(function () { doSearch(input.value); });
+    });
+
+    input.addEventListener('input', function () {
+      var self = this;
+      loadPosts(function () { doSearch(self.value); });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-section')) {
+        results.hidden = true;
+      }
+    });
+  })();
+  </script>
+
+
+</body></html>
